@@ -38,5 +38,34 @@ footer{text-align:center;color:#777;padding:30px;font-size:12px}
 <div class="card"><span>⚙️</span><h3>Ferramentas de IA</h3><p>Novas funcionalidades em breve</p></div>
 </main>
 <footer>MyAI Studio © 2026</footer>
-</body>
+<script>
+async function openVideo() {
+  const prompt = window.prompt("Descreve o vídeo que queres criar:");
+
+  if (!prompt || !prompt.trim()) return;
+
+  alert("A enviar o pedido ao Wan 2.2...");
+
+  try {
+    const response = await fetch(
+      "https://o-api.pedromiguel-brito09.workers.dev",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prompt: prompt,
+          size: "Portrait preview · 480 × 832"
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    alert(JSON.stringify(result, null, 2));
+
+  } catch (error) {
+    alert("Erro de ligação: " + error.message);
+  }
+}
+</script></body>
 </html>
